@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamza's Service</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background-color: #141414; color:#fff; }
+    header {
+        position: fixed; top:0; width:100%; height:60px;
+        background-color: rgba(20,20,20,0.95);
+        display:flex; align-items:center; justify-content:space-between;
+        padding:0 30px; z-index:1000;
+    }
+    header h1 { font-size:24px; color:#e50914; cursor:pointer; }
+    nav { display:flex; align-items:center; gap:15px; position:relative; }
+    nav a, nav button { color:#fff; text-decoration:none; font-weight:bold; background:none; border:none; cursor:pointer; font-size:16px; transition: color 0.3s; }
+    nav a:hover, nav button:hover { color:#e50914; }
+    #takeThisText {
+        position:absolute; left:50%; top:50%; transform:translate(-50%, -50%);
+        color:#e50914; font-weight:bold; display:none; font-size:18px; pointer-events:none;
+    }
+    .hero {
+        height:80vh; background:url('https://images.unsplash.com/photo-1617196034094-71b9e2de7d77?fit=crop&w=1950&q=80') center/cover no-repeat;
+        display:flex; flex-direction:column; justify-content:flex-end;
+        padding:0 50px 50px 50px; margin-top:60px;
+    }
+    .hero h2 { font-size:48px; margin-bottom:20px; }
+    .hero p { font-size:18px; max-width:600px; margin-bottom:20px; }
+    .hero button { background-color:#e50914; border:none; padding:10px 25px; font-size:18px; color:#fff; cursor:pointer; border-radius:5px; transition: background 0.3s; }
+    .hero button:hover { background-color:#f6121d; }
+    .row { margin-top:20px; padding:20px 50px; }
+    .row h3 { margin-bottom:10px; }
+    .movies { display:flex; gap:10px; overflow-x:auto; padding-bottom:10px; }
+    .movies::-webkit-scrollbar { height:8px; }
+    .movies::-webkit-scrollbar-thumb { background:#555; border-radius:4px; }
+    .movie { min-width:150px; cursor:pointer; transition:transform 0.3s; }
+    .movie img { width:100%; border-radius:5px; display:block; }
+    .movie:hover { transform:scale(1.1); }
+    #playerContainer { width:100%; max-width:900px; margin:20px auto; }
+    @media (max-width:768px) {
+        .hero h2 { font-size:32px; }
+        .hero p { font-size:16px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Hamza's Service</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Movies</a>
+        <a href="#">Series</a>
+        <a href="#">My List</a>
+        <button id="chooseBtn">Choose for me</button>
+        <span id="takeThisText">Take this!</span>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Featured Movie</h2>
+    <p>Watch the latest blockbuster and enjoy an amazing cinematic experience from the comfort of your home.</p>
+    <button>Play</button>
+</section>
+
+<section class="row">
+    <h3>Trending Now</h3>
+    <div class="movies">
+        <div class="movie"><img src="https://picsum.photos/200/300?random=1" alt="Movie 1"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=2" alt="Movie 2"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=3" alt="Movie 3"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=4" alt="Movie 4"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=5" alt="Movie 5"></div>
+    </div>
+</section>
+
+<section class="row">
+    <h3>Top Picks</h3>
+    <div class="movies">
+        <div class="movie"><img src="https://picsum.photos/200/300?random=6" alt="Movie 6"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=7" alt="Movie 7"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=8" alt="Movie 8"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=9" alt="Movie 9"></div>
+        <div class="movie"><img src="https://picsum.photos/200/300?random=10" alt="Movie 10"></div>
+    </div>
+</section>
+
+<!-- YouTube player container -->
+<div id="playerContainer"></div>
+
+<script>
+    // YouTube video IDs of 20 Egyptian comedy/drama shows
+    const shows = [
+        "Ai1pbuXjHas", "AxwlrlzRQu8", "gUECCwdMpNY", "nykR1L-vO9A", "m3RG-_LcWt4",
+        "muHxjqRAwQ4", "r91lKEVCR-4", "UocJnxlKfgU", "CC3KRBwSmQk", "HDY6abuxClE",
+        "SJrV21oqzjY", "1hQ-JHxEi9c", "SvbSrNwqa5g", "YvpnwQShkK4", "Ank5xk1LN7w",
+        "e5oIiZoyOGo", "-95gzvaV1Ag", "Yh17GJxFYsk", "D9lYavOal_I", "Kg3ybdX4dEk"
+    ];
+
+    const btn = document.getElementById("chooseBtn");
+    const text = document.getElementById("takeThisText");
+    const container = document.getElementById("playerContainer");
+
+    btn.addEventListener("click", () => {
+        // Show "Take this!" text
+        text.style.display = "inline";
+
+        // After 2 seconds, hide text and embed random show
+        setTimeout(() => {
+            text.style.display = "none";
+            const randomIndex = Math.floor(Math.random() * shows.length);
+            const videoId = shows[randomIndex];
+
+            container.innerHTML = `<iframe width="100%" height="450"
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+                frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>`;
+
+            container.scrollIntoView({behavior:"smooth"});
+        }, 2000);
+    });
+</script>
+
+</body>
+</html>
